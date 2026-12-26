@@ -39,7 +39,7 @@ aside{width:386px;box-shadow:2px 0 10px #14365b16;z-index:2}.filters{padding:22p
 .types button[aria-pressed=true] .symbol{background:#1963cf}
 .types svg,.types .symbol{pointer-events:none}
 @media(max-width:720px){.typeHeading{font-size:12px}.typeHeading button{min-height:25px}.filters .types{margin-top:2px}}.dot{background:var(--c);border-radius:50%;width:8px;height:8px;flex:none}.Open{--c:#008557;--fg:#006848;--bg:#dff7ed}.Closed{--c:#d33340;--fg:#b12333;--bg:#ffebec}.Verify{--c:#ba7300;--fg:#8b5300;--bg:#fff2cd}
-.head{padding:12px 22px;background:#f5f8fb;border-block:1px solid var(--line);justify-content:space-between;font-weight:bold;font-size:13px}.head button{font-weight:normal;color:var(--blue);background:none}#list{overflow:auto;flex:1;display:block}.item{gap:13px;padding:18px 20px;border-bottom:1px solid var(--line);cursor:pointer}.item:hover,.item.active{background:#eff6ff}.item.active{box-shadow:inset 4px 0 var(--blue)}.desc{flex:1;min-width:0}.desc button{text-align:left;display:block;font-weight:bold;line-height:1.32;font-size:15px;letter-spacing:-.2px;background:none}.addr{color:var(--muted);font-size:13px;margin-top:5px;line-height:1.4}.tag{font-size:12px;font-weight:600;gap:5px;padding:5px 9px;color:var(--fg);background:var(--bg);border-radius:24px}.tag .dot{width:7px;height:7px}.symbol,.pin{display:grid;place-items:center;background:var(--blue);color:white;border-radius:50%;width:28px;height:28px;position:relative;flex-shrink:0}.pond{background:var(--purple);border-radius:7px;transform:rotate(45deg) scale(.89)}.pond svg{transform:rotate(-45deg)}.symbol svg,.pin svg{width:20px;height:20px}.pin,.item .symbol{background:var(--c)}.types .symbol{background:#45617c;width:22px;height:22px}.types svg{width:16px;height:16px}
+.head{padding:12px 22px;background:#f5f8fb;border-block:1px solid var(--line);justify-content:space-between;font-weight:bold;font-size:13px}.head button{font-weight:normal;color:var(--blue);background:none}#list{overflow:auto;flex:1;display:block}.item{gap:13px;padding:18px 20px;border-bottom:1px solid var(--line);cursor:pointer}.item:hover,.item.active{background:#eff6ff}.item.active{box-shadow:inset 4px 0 var(--blue)}.desc{flex:1;min-width:0}.desc button{text-align:left;display:block;font-weight:bold;line-height:1.32;font-size:15px;letter-spacing:-.2px;background:none}.addr{color:var(--muted);font-size:13px;margin-top:5px;line-height:1.4}.tag{white-space:nowrap;font-size:12px;font-weight:600;gap:5px;padding:5px 9px;color:var(--fg);background:var(--bg);border-radius:24px}.tag .dot{width:7px;height:7px}.symbol,.pin{display:grid;place-items:center;background:var(--blue);color:white;border-radius:50%;width:28px;height:28px;position:relative;flex-shrink:0}.pond{background:var(--purple);border-radius:7px;transform:rotate(45deg) scale(.89)}.pond svg{transform:rotate(-45deg)}.symbol svg,.pin svg{width:20px;height:20px}.pin,.item .symbol{background:var(--c)}.types .symbol{background:#45617c;width:22px;height:22px}.types svg{width:16px;height:16px}
 #map{flex:1;background:#e8edef;isolation:isolate;font-family:Arial,sans-serif}.pin{border:2px solid white;box-shadow:0 2px 5px #0b274a55;width:32px;height:32px}.leaflet-marker-icon:hover,.chosen{z-index:9999!important}.chosen .pin,.leaflet-marker-icon:hover .pin{outline:3px solid #102f55}.leaflet-popup-content{margin:20px;width:235px!important;color:#122c4a}.leaflet-popup-content h2{font-size:18px;line-height:1.22;margin:12px 0 0}.leaflet-popup-content p{margin:10px 0}.leaflet-popup-content a{background:var(--blue);color:white;padding:11px;border-radius:8px;font-size:14px;margin-top:15px}.leaflet-popup-content .head{background:none;padding:0 8px 0 0;border:none}.leaflet-control-attribution{font-size:10px!important}.mapwrap{position:relative;flex:1;display:flex;min-width:0}.switch,.controls{position:absolute;z-index:4;background:white;padding:4px;border-radius:10px;box-shadow:0 2px 10px #142f4b30}.switch{top:18px;left:18px}
 #imageryDate{position:absolute;z-index:3;bottom:30px;left:12px;background:#102d50e6;color:white;padding:6px 9px;font-size:12px;border-radius:6px;pointer-events:none}
 @media(max-width:720px){#imageryDate{bottom:33px;left:8px;font-size:11px}}.switch button{padding:9px 13px;font-size:13px;font-weight:bold;border-radius:7px}.switch button[aria-pressed=true]{background:#e2efff;color:#1356aa}.controls{right:18px;bottom:36px;display:grid}.controls button{width:36px;height:38px;font-size:23px}.controls button+button{border-top:1px solid var(--line)}.empty{padding:28px;text-align:center;color:var(--muted)}
@@ -171,7 +171,7 @@ if(satellite){
  })
 }
 let activePopup=null,status='All',results=[],markers=[],selected=null
-const layer=L.layerGroup().addTo(map),list=$('#list'),loc=r=>[r[4],r[5]],tag=r=>'<span class="tag '+r[2]+'"><i class="dot"></i>'+r[2]+'</span>'
+const layer=L.layerGroup().addTo(map),list=$('#list'),loc=r=>[r[4],r[5]]
 const types={Pleasure:'Pleasure',Pond:'Ponds',Indoor:'Indoor',Featured:settings.featuredLabel||'Featured',Community:'Community'}
 const kind=r=>r[3]==='Community'?'Community':r[3]==='Pond'?'Pond':r[3]==='Indoor'?'Indoor':settings.featuredLabel&&r[3]===settings.featuredLabel?'Featured':'Pleasure'
 const icons={Pleasure:skate,Pond:waves,
@@ -187,7 +187,7 @@ typeGroup.classList.toggle('five',categories.length===5)
 const typeDescriptions={
  Pleasure:'Outdoor rinks for casual skating, usually on flooded ground.',
  Pond:'Skating on park ponds or nearby replacement rinks.',
- Indoor:'Indoor arenas. Open means a public skate is scheduled now.',
+ Indoor:'Indoor arenas. The Open filter includes public skates in progress or starting later today.',
  Featured:settings.featuredDescription||'Public skating at '+types.Featured+'.',
  Community:'Outdoor rinks run by community centres. Public skating times vary.'
 }
@@ -255,11 +255,12 @@ function scheduleStatus(meta,now){
 const localDay=now=>new Date(now+settings.timeOffset).toISOString().slice(0,10)
 let mapDay
 const skatesToday=new Set(), remainingToday=new Set()
-// Pin colour represents availability later today as well as an active session.
-// Keep the status tag and filter tied to the current skating window.
+// Group upcoming sessions with active ones without implying the ice is open now.
+const mapStatus=r=>remainingToday.has(r)?'Open':r[2]
+const statusLabel=r=>remainingToday.has(r)&&r[2]!=='Open'?'Later today':r[2]
+const tag=r=>'<span class="tag '+mapStatus(r)+'"><i class="dot"></i>'+statusLabel(r)+'</span>'
 function rinkIcon(r,cls){
- const colour=remainingToday.has(r)?'Open':r[2]
- return symbol(kind(r),cls+' '+colour+(skatesToday.has(r)?' skateToday':''))
+ return symbol(kind(r),cls+' '+mapStatus(r)+(skatesToday.has(r)?' skateToday':''))
 }
 function refreshSessions(){
  const now=Date.now(), day=localDay(now)
@@ -480,7 +481,7 @@ function draw(){
  if(q.distanceTo(p)>12)L.polyline([loc(r),pos],{color:'#4a6080',weight:1.6,interactive:false}).addTo(layer)
  if(r===selected&&activePopup?.isOpen())activePopup.setLatLng(pos)
  const today=skatesToday.has(r)
- let label=r[0]+' · '+r[2]+(today?' · Public skate today':'')
+ let label=r[0]+' · '+statusLabel(r)+(today?' · Public skate today':'')
  let m=L.marker(pos,{title:label,alt:label,zIndexOffset:today?500:0,icon:L.divIcon({className:r===selected?'rink chosen':'rink',html:rinkIcon(r,'pin'),iconSize:[32,32]})}).addTo(layer)
  m.getElement().setAttribute('aria-label',label)
  m.getElement().addEventListener('keydown',event=>{
@@ -528,10 +529,10 @@ function render(keepView=false){
  const previous=list.scrollTop
  map.closePopup()
  const subset=data.filter(r=>selectedType==='All'||selectedType===kind(r))
- results=subset.filter(r=>status==='All'||r[2]===status).sort(compare)
+ results=subset.filter(r=>status==='All'||mapStatus(r)===status).sort(compare)
  $('#count').textContent=results.length+' of '+data.length+' rinks'+(results.some(r=>!mapped(r))?' · '+results.filter(r=>!mapped(r)).length+' unpinned':'')
  for(const {value,button} of statusButtons){
-  const count=subset.filter(r=>value==='All'||r[2]===value).length
+  const count=subset.filter(r=>value==='All'||mapStatus(r)===value).length
   button.innerHTML=(value==='All'?'':'<i class="dot '+value+'"></i>')+value+' '+count
   button.setAttribute('aria-pressed',status===value)
  }
@@ -551,13 +552,17 @@ function tick(){
  render(true)
  if(current&&results.includes(current))select(current,false)
 }
-setInterval(tick,15000)
+// Align refreshes with session start and end times, which fall on whole minutes.
+function scheduleTick(){
+ setTimeout(()=>{tick();scheduleTick()},15000-Date.now()%15000)
+}
+scheduleTick()
 document.addEventListener('visibilitychange',tick)
 
 function esc(t){const span=document.createElement('span');span.textContent=t;return span.innerHTML}
 function notice(t){const d=document.createElement('dialog');d.style.cssText='border:0;border-radius:13px;max-width:min(350px,90vw);color:#122c4a;padding:22px';d.innerHTML='<p></p><button style="margin:auto;padding:10px;color:#1963cf">Close</button>';d.querySelector('p').textContent=t;d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();return d}
 function showMissing(r){
- const d=notice(r[0]+' · '+r[2]+' — '+r[1]+'. No verified coordinates available.')
+ const d=notice(r[0]+' · '+statusLabel(r)+' — '+r[1]+'. No verified coordinates available.')
  const actions=document.createElement('div')
  actions.className='rinkLinks'
  actions.append('Search maps',mapLinks(r))
