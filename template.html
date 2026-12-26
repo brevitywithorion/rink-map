@@ -325,7 +325,7 @@ function mapLinks(r){
  const apple='https://maps.apple.com/?'+(mapped(r)
   ? 'll='+r[4]+','+r[5]+'&q='+encodeURIComponent(r[0])
   : 'q='+encodeURIComponent(new URL(r[7]).searchParams.get('query')))
- for(const [name,url,icon] of [['Google Maps',r[7],googleIcon],['Apple Maps',apple,appleIcon]]){
+ for(const [name,url,icon] of [['Apple Maps',apple,appleIcon],['Google Maps',r[7],googleIcon]]){
   const a=document.createElement('a')
   a.href=url
   a.target='_blank'
