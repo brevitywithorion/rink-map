@@ -11,13 +11,17 @@ Build a public skating map and indoor skate calendar for your community. The map
 
 **Map view**
 
-- **Find a nearby rink.** Use **Near me** to sort by distance, then open a pin in Apple Maps or Google Maps. Your coordinates stay in your browser.
-- **See where you can skate today.** Combine rink types and filter by status. **Open** includes indoor skates underway or starting later today.
+- **Find nearby rinks.** Use **Near me** to sort by distance. Your coordinates stay in your browser.
+- **Combine rink types.** Show park ponds, outdoor rinks and indoor arenas together or separately.
+- **Check availability.** The **Open** filter includes indoor skates underway or starting later today. A purple outline marks rinks with a session today.
+- **Get directions.** Select a pin to open the rink in Apple Maps or Google Maps.
 
 **Calendar view**
 
-- **Compare days at a glance.** Daily counts show how many indoor public skates are scheduled. Coloured dots show which regions have sessions.
-- **Plan a visit.** Combine regions or choose a rink, then select a date to see local start and end times, distances and links to venue schedules.
+- **Compare dates.** Each day shows the number of indoor public skates. Coloured dots identify the regions hosting them.
+- **Narrow the schedule.** Combine regions such as South and Central, or choose a single arena.
+- **Plan your visit.** Pick a date to see local start and end times, straight-line distances and links to venue schedules.
+- **Browse today’s skates.** The banner cycles through sessions. Select one to jump to its calendar entry.
 
 Check times, fees and local ice conditions before heading out.
 
