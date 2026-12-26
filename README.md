@@ -4,10 +4,9 @@ Build a public skating map and indoor skate calendar for your community. The map
 
 **Winnipeg** · [Open the map](https://yuorme.github.io/rink-map/) · [Browse the calendar](https://yuorme.github.io/rink-map/#calendar) · [Sources and credits](profiles/winnipeg/README.md)
 
-<p align="center">
-  <img src="docs/screenshots/map.png" width="49%" alt="Winnipeg map with colour-coded rink pins, type and status filters, and a list of rinks">
-  <img src="docs/screenshots/calendar.png" width="49%" alt="Indoor public skating calendar with regional filters, daily session counts and a Richmond Kings listing">
-</p>
+| [Map screenshot](docs/screenshots/map.png) | [Calendar screenshot](docs/screenshots/calendar.png) |
+| :---: | :---: |
+| ![Winnipeg rink pins and status filters](https://raw.githubusercontent.com/yuorme/rink-map/refs/heads/main/docs/screenshots/map.png) | ![Indoor public skating calendar and daily schedule](https://raw.githubusercontent.com/yuorme/rink-map/refs/heads/main/docs/screenshots/calendar.png) |
 
 **Map view**
 
