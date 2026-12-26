@@ -17,18 +17,28 @@ aside{width:386px;box-shadow:2px 0 10px #14365b16;z-index:2}.filters{padding:22p
 .distance{color:#1557aa;font-weight:bold;font-variant-numeric:tabular-nums}
 .distance:not(:empty):after{content:" · ";color:var(--muted)}.position{background:#166af8;border:3px solid white;border-radius:50%;box-shadow:0 0 0 6px #166af82b,0 1px 5px #18304a66;pointer-events:none!important}
 @media(max-width:359px){.locate:has(#stop:not([hidden])) #near span{display:none}}
-.filters .status{margin-top:0}
-.status,.types{gap:6px;margin-top:14px}.status button,.types button{flex:auto;font-size:13px;white-space:nowrap;font-weight:600;height:36px;border:1px solid var(--line);border-radius:8px}.status button[aria-pressed=true]{background:#173758;color:white;border-color:#173758}.types button[aria-pressed=true]{background:#eaf3ff;color:#124da0;border-color:#6299e6}.types{margin-top:9px}.types button{height:38px}.typeHeading{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin-top:9px}
+.status,.types{gap:6px}.status{margin-top:10px}.status button,.types button{flex:auto;font-size:13px;white-space:nowrap;font-weight:600;height:36px;border:1px solid var(--line);border-radius:8px}.status button[aria-pressed=true]{background:#173758;color:white;border-color:#173758}.types button[aria-pressed=true]{background:#eaf3ff;color:#124da0;border-color:#6299e6}.types button{height:38px}.typeHeading{display:flex;align-items:center;justify-content:space-between;font-size:13px}
 .typeHeading button{color:var(--blue);min-height:28px;padding:0 5px;border-radius:6px}
 .typeHeading button:disabled{color:var(--muted);cursor:default}
 .typeHeading button:disabled:before{content:'✓'}
+#typeTitle{font-weight:bold;color:inherit;padding:0;gap:4px}
+#typeTitle svg{width:16px;height:16px;color:#1963cf}
+#typeGuide{width:min(340px,92vw);max-height:90dvh;padding:18px;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px #102d5033;color:inherit;font-size:14px;line-height:1.4}
+#typeGuide::backdrop{background:#102d5038}
+#typeGuide h2{font-size:18px;margin:0}
+#typeGuide dt{font-weight:bold;margin-top:10px}
+#typeGuide dd{margin:2px 0;color:#385472}
+#typeGuide button{width:100%;padding:9px;border-radius:8px;background:#eaf3ff;color:#124da0;font-weight:bold}
+.typeTip{position:fixed;z-index:10;max-width:min(240px,94vw);background:#102d50;color:white;box-shadow:0 3px 12px #102d5033;padding:9px 12px;border-radius:8px;font-size:13px;line-height:1.4}
+.typeTip::before{content:'';position:absolute;inset:100% 0 auto;height:6px}
+.typeTip::after{content:'';position:absolute;left:var(--arrow);bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#102d50}
 .types{margin-top:4px}
 .types button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .types button[aria-pressed=false]{color:var(--muted)}
 .types button[aria-pressed=false] .symbol{background:#8293a6}
 .types button[aria-pressed=true] .symbol{background:#1963cf}
 .types svg,.types .symbol{pointer-events:none}
-@media(max-width:720px){.typeHeading{margin-top:3px;font-size:12px}.typeHeading button{min-height:25px}.filters .types{margin-top:2px}}.dot{background:var(--c);border-radius:50%;width:8px;height:8px;flex:none}.Open{--c:#008557;--fg:#006848;--bg:#dff7ed}.Closed{--c:#d33340;--fg:#b12333;--bg:#ffebec}.Verify{--c:#ba7300;--fg:#8b5300;--bg:#fff2cd}
+@media(max-width:720px){.typeHeading{font-size:12px}.typeHeading button{min-height:25px}.filters .types{margin-top:2px}}.dot{background:var(--c);border-radius:50%;width:8px;height:8px;flex:none}.Open{--c:#008557;--fg:#006848;--bg:#dff7ed}.Closed{--c:#d33340;--fg:#b12333;--bg:#ffebec}.Verify{--c:#ba7300;--fg:#8b5300;--bg:#fff2cd}
 .head{padding:12px 22px;background:#f5f8fb;border-block:1px solid var(--line);justify-content:space-between;font-weight:bold;font-size:13px}.head button{font-weight:normal;color:var(--blue);background:none}#list{overflow:auto;flex:1;display:block}.item{gap:13px;padding:18px 20px;border-bottom:1px solid var(--line);cursor:pointer}.item:hover,.item.active{background:#eff6ff}.item.active{box-shadow:inset 4px 0 var(--blue)}.desc{flex:1;min-width:0}.desc button{text-align:left;display:block;font-weight:bold;line-height:1.32;font-size:15px;letter-spacing:-.2px;background:none}.addr{color:var(--muted);font-size:13px;margin-top:5px;line-height:1.4}.tag{font-size:12px;font-weight:600;gap:5px;padding:5px 9px;color:var(--fg);background:var(--bg);border-radius:24px}.tag .dot{width:7px;height:7px}.symbol,.pin{display:grid;place-items:center;background:var(--blue);color:white;border-radius:50%;width:28px;height:28px;position:relative;flex-shrink:0}.pond{background:var(--purple);border-radius:7px;transform:rotate(45deg) scale(.89)}.pond svg{transform:rotate(-45deg)}.symbol svg,.pin svg{width:20px;height:20px}.pin,.item .symbol{background:var(--c)}.types .symbol{background:#45617c;width:22px;height:22px}.types svg{width:16px;height:16px}
 #map{flex:1;background:#e8edef;isolation:isolate;font-family:Arial,sans-serif}.pin{border:2px solid white;box-shadow:0 2px 5px #0b274a55;width:32px;height:32px}.leaflet-marker-icon:hover,.chosen{z-index:9999!important}.chosen .pin,.leaflet-marker-icon:hover .pin{outline:3px solid #102f55}.leaflet-popup-content{margin:20px;width:235px!important;color:#122c4a}.leaflet-popup-content h2{font-size:18px;line-height:1.22;margin:12px 0 0}.leaflet-popup-content p{margin:10px 0}.leaflet-popup-content a{background:var(--blue);color:white;padding:11px;border-radius:8px;font-size:14px;margin-top:15px}.leaflet-popup-content .head{background:none;padding:0 8px 0 0;border:none}.leaflet-control-attribution{font-size:10px!important}.mapwrap{position:relative;flex:1;display:flex;min-width:0}.switch,.controls{position:absolute;z-index:4;background:white;padding:4px;border-radius:10px;box-shadow:0 2px 10px #142f4b30}.switch{top:18px;left:18px}
 #imageryDate{position:absolute;z-index:3;bottom:30px;left:12px;background:#102d50e6;color:white;padding:6px 9px;font-size:12px;border-radius:6px;pointer-events:none}
@@ -58,7 +68,7 @@ aside{width:386px;box-shadow:2px 0 10px #14365b16;z-index:2}.filters{padding:22p
 .mapLinks svg{width:22px;height:22px;stroke:none}
 .leaflet-popup-content .session{font-size:13px;font-weight:600}
 @media(max-width:720px){.mapwrap:has(.leaflet-popup) .switch{visibility:hidden}.types.expanded{grid-template-columns:repeat(4,1fr);gap:4px}.types.expanded button{gap:3px;font-size:11px}.types.expanded .symbol{width:18px;height:18px}.types.expanded svg{width:14px;height:14px}}
-@media(max-width:359px){.types.expanded .symbol{display:none}}
+@media(max-width:359px){.types.expanded .symbol{display:none}#todayKey{font-size:11px;gap:4px}}
 .types.expanded.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .types.expanded.five button{flex-direction:column;height:60px;font-size:11px;gap:5px;min-width:0}
 @media(max-width:720px){.types.expanded.five button{height:46px;gap:3px}}
@@ -77,7 +87,11 @@ aside{width:386px;box-shadow:2px 0 10px #14365b16;z-index:2}.filters{padding:22p
  <button id="nextSkate"><span id="skateSlide" class="skateSlide"><strong><span class="skateTitle"></span><span class="shortWhen"></span></strong><span class="fullSkate"></span><span class="shortRink"></span></span></button>
  <button id="skateAdvance" hidden aria-label="Show next skate" title="Show next skate"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
 </section>
-<div hidden id="stale" style="padding:7px;text-align:center;background:#fff1c5;font-size:13px">Last updated over 48 hours ago. Check Source updates before skating.</div><div id="panes"><main id="mapView"><aside><div class="filters"><div class="status"></div><div class="typeHeading"><strong id="typeTitle">Rink types</strong><span hidden id="todayKey">Public skate today</span><div style="display:flex;gap:6px"><button id="allTypes" aria-label="Select all rink types">All</button><button id="noTypes" aria-label="Select no rink types">None</button></div></div><div class="types" role="group" aria-labelledby="typeTitle"></div></div>
+<div hidden id="stale" style="padding:7px;text-align:center;background:#fff1c5;font-size:13px">Last updated over 48 hours ago. Check Source updates before skating.</div><div id="panes"><main id="mapView"><aside><div class="filters">
+<div class="typeHeading"><button id="typeTitle" popovertarget="typeGuide" aria-label="Rink types and definitions">Rink types<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.5v.5"/></svg></button><span hidden id="todayKey">Public skate today</span><div style="display:flex;gap:6px"><button id="allTypes" aria-label="Select all rink types">All</button><button id="noTypes" aria-label="Select no rink types">None</button></div></div>
+<div id="typeGuide" popover aria-labelledby="guideHeading"><h2 id="guideHeading">Rink types</h2><dl></dl><p>Choose one type to see it on its own. Choose it again to show all types.</p><button popovertarget="typeGuide" popovertargetaction="hide">Close</button></div>
+<div class="types" role="group" aria-label="Rink types"></div>
+<div class="status" role="group" aria-label="Rink status"></div></div>
 <div class="head"><span id="count" aria-live="polite"></span><button id="reset">Reset filters</button></div><div id="list"></div></aside>
 <div class="mapwrap"><div id="map" aria-label="Rink locations"></div><div class="switch"><button aria-pressed="true">Standard</button><button aria-pressed="false">Satellite</button></div><div class="locate"><button id="near" title="Near me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg><span>Near me</span></button><small id="location" role="status">Sort by distance</small><button id="stop" aria-label="Stop location" hidden>Stop</button></div><span id="imageryDate" hidden></span><div class="controls"><button aria-label="Fit all results" title="Fit all results"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button></div></div></main>
 <section hidden id="calendar" aria-label="Indoor public skating calendar">
@@ -170,26 +184,67 @@ const categories=Object.keys(types).filter(t=>data.some(r=>kind(r)===t))
 const typeGroup=$('.types')
 typeGroup.classList.toggle('expanded',categories.length>2)
 typeGroup.classList.toggle('five',categories.length===5)
-let enabledTypes=new Set(categories)
-function updateTypeButtons(){
- for(const b of typeGroup.children)b.setAttribute('aria-pressed',enabledTypes.has(b.dataset.kind))
- $('#noTypes').disabled=enabledTypes.size===0
- $('#allTypes').disabled=enabledTypes.size===categories.length
+const typeDescriptions={
+ Pleasure:'Outdoor rinks for casual skating, usually on flooded ground.',
+ Pond:'Skating on park ponds or nearby replacement rinks.',
+ Indoor:'Indoor arenas. Open means a public skate is scheduled now.',
+ Featured:settings.featuredDescription||'Public skating at '+types.Featured+'.',
+ Community:'Outdoor rinks run by community centres. Public skating times vary.'
 }
-function allTypes(){
- enabledTypes=new Set(categories)
+let selectedType='All'
+function updateTypeButtons(){
+ for(const b of typeGroup.children)b.setAttribute('aria-pressed',selectedType==='All'||selectedType===b.dataset.kind)
+ $('#noTypes').disabled=selectedType==='None'
+ $('#allTypes').disabled=selectedType==='All'
+}
+function selectType(type){
+ selectedType=type
  render()
 }
-$('#allTypes').onclick=allTypes
-$('#noTypes').onclick=()=>{enabledTypes.clear();render()}
+$('#allTypes').onclick=()=>selectType('All')
+$('#noTypes').onclick=()=>selectType('None')
+let activeTip
+function hideTypeTip(){
+ if(activeTip)activeTip.hidden=true
+ activeTip=null
+}
+function showTypeTip(button,tip){
+ hideTypeTip()
+ activeTip=tip
+ tip.hidden=false
+ const rect=button.getBoundingClientRect(),center=rect.left+rect.width/2
+ const left=Math.max(6,Math.min(center-tip.offsetWidth/2,innerWidth-tip.offsetWidth-6))
+ tip.style.left=left+'px'
+ tip.style.top=Math.max(4,rect.top-tip.offsetHeight-6)+'px'
+ tip.style.setProperty('--arrow',center-left-6+'px')
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTypeTip()})
+window.addEventListener('resize',hideTypeTip)
+$('aside').addEventListener('scroll',hideTypeTip)
 for(const t of categories){
+ const label=document.createElement('dt'),definition=document.createElement('dd')
+ label.textContent=types[t]
+ definition.textContent=typeDescriptions[t]
+ $('#typeGuide dl').append(label,definition)
+ const tip=document.createElement('div')
+ tip.className='typeTip'
+ tip.id='tip'+t
+ tip.setAttribute('role','tooltip')
+ tip.textContent=typeDescriptions[t]
+ tip.hidden=true
+ $('.filters').append(tip)
  const b=document.createElement('button')
  b.innerHTML=symbol(t)+esc(types[t])
  b.dataset.kind=t
+ b.setAttribute('aria-describedby',tip.id)
+ b.onpointerenter=e=>{if(e.pointerType==='mouse')showTypeTip(b,tip)}
+ b.onpointerleave=e=>{if(activeTip===tip&&e.relatedTarget!==tip)hideTypeTip()}
+ tip.onpointerleave=hideTypeTip
+ b.onfocus=()=>{if(b.matches(':focus-visible'))showTypeTip(b,tip)}
+ b.onblur=hideTypeTip
  b.onclick=()=>{
-  if(enabledTypes.has(t))enabledTypes.delete(t)
-  else enabledTypes.add(t)
-  render()
+  hideTypeTip()
+  selectType(selectedType===t?'All':t)
  }
  typeGroup.append(b)
 }
@@ -472,7 +527,7 @@ const statusButtons=['All','Open','Closed','Verify'].map(value=>{
 function render(keepView=false){
  const previous=list.scrollTop
  map.closePopup()
- const subset=data.filter(r=>enabledTypes.has(kind(r)))
+ const subset=data.filter(r=>selectedType==='All'||selectedType===kind(r))
  results=subset.filter(r=>status==='All'||r[2]===status).sort(compare)
  $('#count').textContent=results.length+' of '+data.length+' rinks'+(results.some(r=>!mapped(r))?' · '+results.filter(r=>!mapped(r)).length+' unpinned':'')
  for(const {value,button} of statusButtons){
@@ -482,11 +537,11 @@ function render(keepView=false){
  }
  updateTypeButtons()
  $('#todayKey').hidden=!results.some(r=>skatesToday.has(r))
- list.innerHTML=results.length?'':!enabledTypes.size?'<div class="empty">Choose a rink type or select All.</div>':'<div class="empty">No matching rinks. Try resetting the filters.</div>'
+ list.innerHTML=results.length?'':selectedType==='None'?'<div class="empty">Choose a rink type or select All.</div>':'<div class="empty">No matching rinks. Try resetting the filters.</div>'
  results.forEach(r=>{let el=document.createElement('div');el.className='item';el.innerHTML=rinkIcon(r,'symbol')+'<div class="desc"><button>'+esc(r[0])+'</button><div class="addr"><span class="distance">'+distanceLabel(r)+'</span> '+esc(r[1])+(!mapped(r)?' · No pin':'')+'</div>'+session(r)+'</div>'+tag(r);el.onclick=event=>select(r,true,event.detail===0);list.append(el)})
  list.scrollTop=keepView?previous:0;if(!keepView)nearby();draw()
 }
-$('#reset').onclick=()=>{status='All';allTypes()}
+$('#reset').onclick=()=>{status='All';selectType('All')}
 const controls=document.querySelectorAll('.controls button')
 controls[0].onclick=()=>{map.closePopup();fit()};controls[1].onclick=()=>map.zoomIn();controls[2].onclick=()=>map.zoomOut()
 map.on('resize',fit);render()

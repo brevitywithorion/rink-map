@@ -175,10 +175,14 @@ header .tools{gap:0;white-space:nowrap}
  #mapView aside{width:clamp(270px,41vw,325px);min-height:0;height:100%;overflow:auto}
  #mapView .filters{padding:5px 8px}
  #mapView .status,.types.expanded.five{gap:3px}
+ #mapView .status{margin-top:4px}
  #mapView .status button{height:29px;font-size:11px;gap:3px}
  #mapView .typeHeading{margin:0;font-size:11px}
  #mapView .typeHeading button{min-height:24px}
- #todayKey{font-size:11px}
+ #typeTitle{gap:2px;white-space:nowrap}
+ #typeTitle svg{width:13px}
+ .typeHeading button:not(#typeTitle){padding:0 2px;gap:2px}
+ #todayKey{font-size:11px;gap:4px}
  #mapView .types.expanded.five{margin:0}
  #mapView .types.expanded.five button{height:30px;font-size:9px}
  #mapView .types.expanded.five .symbol{display:none}
