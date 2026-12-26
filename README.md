@@ -14,7 +14,9 @@ The **Open** filter includes indoor rinks from local midnight until the last pub
 
 Indoor public skate times use the local session schedule. Closed means no public skating remains today within the known schedule. Verify means hours are unconfirmed. Use the venue link to check cancellations, fees and registration. These labels do not indicate general building hours.
 
-The banner cycles through all free indoor skates for the local day every six seconds, independent of filters. It starts with an active or upcoming session and labels finished sessions as ended. If there are none today, it shows the next scheduled skate. Select a listing to open it in the calendar. Use the pause and next buttons to browse at your own pace. Reduced motion starts the rotation paused.
+The banner cycles through every listed indoor public skate for the local day every six seconds, independent of filters. It starts with an active or upcoming session and labels finished sessions as ended. If there are none today, it cycles through the next day with sessions. Only skates marked free are labelled **Free indoor skate**. For other sessions, check admission with the venue.
+
+On the map, selecting the banner zooms to the rink and opens its pin. If necessary, the map adds the indoor type to the current selection and clears a conflicting status filter. In the calendar, selecting the banner opens the session card. Use the pause and next buttons to browse at your own pace. Reduced motion starts the rotation paused.
 
 ## Calendar view
 

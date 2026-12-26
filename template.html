@@ -82,7 +82,7 @@ aside{width:386px;box-shadow:2px 0 10px #14365b16;z-index:2}.filters{padding:22p
 </nav><div class="tools"><time datetime="__ISO__">Updated · <span class="fullStamp">__DATE__</span><span class="shortStamp">__SHORTDATE__</span></time>
 <button id="snapshotInfo" popovertarget="snapshotDetails" aria-label="Update details and source updates" title="Update details and source updates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.5v.5"/></svg></button>
 <div id="snapshotDetails" popover><div>__DATE__</div><a target="_blank" rel="noopener" href="__SOURCE__">Source updates →</a></div></div></header>
-<section hidden id="skateBanner" aria-label="Free indoor skating">
+<section hidden id="skateBanner" aria-label="Indoor public skating sessions">
  <button id="skatePause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
  <button id="nextSkate"><span id="skateSlide" class="skateSlide"><strong><span class="skateTitle"></span><span class="shortWhen"></span></strong><span class="fullSkate"></span><span class="shortRink"></span></span></button>
  <button id="skateAdvance" hidden aria-label="Show next skate" title="Show next skate"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -501,7 +501,17 @@ function draw(){
  m.on('click',()=>select(r,false));markers.push(m)
  }
 }
-function select(r,focus,keyboard=false){
+function revealRink(r,returnFocus){
+ // Only relax filters that would hide the requested pin.
+ if(!results.includes(r)){
+  selectedTypes.add(kind(r))
+  if(status!==mapStatus(r))status='All'
+  render(true)
+ }
+ select(r,true,!!returnFocus,returnFocus)
+ list.children[results.indexOf(r)]?.scrollIntoView({block:'nearest'})
+}
+function select(r,focus,keyboard=false,returnFocus=null){
  map.closePopup()
  if(!mapped(r)){showMissing(r);return}
  selected=r
@@ -521,7 +531,7 @@ function select(r,focus,keyboard=false){
    }
   })
   activePopup.once('remove',()=>{
-   const target=focus?el.querySelector('button'):markers[results.indexOf(r)]?.getElement()
+   const target=returnFocus||(focus?el.querySelector('button'):markers[results.indexOf(r)]?.getElement())
    target?.focus({preventScroll:true})
   })
  }

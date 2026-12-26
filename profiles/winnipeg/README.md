@@ -40,8 +40,8 @@ The Community filter groups additional outdoor facilities by site. Each communit
 East, West, South, Central and North are approximate geographic groups for finding nearby indoor public skates. They are not official municipal boundaries. The region field in indoor.json is assigned by arena location and shared by all its sessions. The calendar uses the same dated slots as the indoor map and formats start and end times in Winnipeg time at build time.
 
 
-## Free skate banner
+## Indoor public skate banner
 
-Only dated sessions with an explicit `free` flag qualify. The City’s free skating program (including St. Vital Centennial and Transcona East End), Corydon, Seven Oaks, Dakota (registration required), and Keith Bodley publish free sessions. Richmond Kings’ Saturday 1–2 pm family skate was reported by a community member. December 26 through March 13 is an estimated window. Confirm holidays with South Winnipeg. Use `bannerNote` for restrictions that need to appear before a visitor opens the listing.
+The banner includes every dated public skate in the calendar. Sessions with an explicit `free` flag are labelled free. Others show “Check fees”. The City’s free skating program (including St. Vital Centennial and Transcona East End), Corydon, Seven Oaks, Dakota (registration required), and Keith Bodley publish free sessions. Richmond Kings’ Saturday 1–2 pm family skate was reported by a community member. December 26 through March 13 is an estimated window. Confirm holidays with South Winnipeg. Use `bannerNote` for restrictions that need to appear before a visitor opens the listing.
 
 [St. Norbert](https://www.stnorbertcc.ca/) advertises free Sunday skating without a season range. [Glenwood](https://www.glenwoodcommunitycentre.com/publicskating) offers free drop-ins on dates listed in its events calendar. Neither has a verified date range in this profile. [University of Manitoba Recreation Services](https://umanitoba.ca/community/sport-recreation/recreation-services/group-fitness-and-casual-rec-use) lists leisure skating, but free general admission is unconfirmed.

@@ -176,7 +176,6 @@
  $('#calToday').onclick=()=>{selectedDay=today();renderCalendar()}
  const strip=$('#skateBanner'), banner=$('#nextSkate'), slide=$('#skateSlide')
  const pause=$('#skatePause'), advance=$('#skateAdvance')
- const free=sessions.filter(e=>e.r[8].free===true)
  const zoneLabel=$('#calTimezone').textContent
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let bannerDay, options=[], index=0, paused=reduced.matches, timer
@@ -209,11 +208,9 @@
   const day=today()
   if(day!==bannerDay){
    bannerDay=day
-   options=free.filter(e=>e.day===day)
-   if(!options.length){
-    const future=free.find(e=>e.day>day)
-    if(future)options=[future]
-   }
+   // Include every session on today's schedule or on the next listed day.
+   const listedDay=sessions.find(e=>e.day>=day)?.day
+   options=sessions.filter(e=>e.day===listedDay)
    const first=options.findIndex(e=>e.end>Date.now())
    index=first<0?0:first
    pause.hidden=advance.hidden=options.length<2
@@ -226,16 +223,20 @@
  function drawBanner(animate){
   const e=options[index], now=Date.now()
   const isToday=e?.day===bannerDay
-  const title=isToday?'Free indoor skate':'Next free indoor skate'
+  const free=e?.r[8].free===true
+  const title=free?'Free indoor skate':'Indoor skate'
+  const note=[e&&!free?'Check fees':'',e?.r[8].bannerNote].filter(Boolean).join(' · ')
   const state=e&&(now>=e.end?'Ended':now>=e.start?'Now':'Today')
   const when=isToday?state:e?format(e.day,{weekday:'short',month:'short',day:'numeric'}):''
-  const label=e?[when+' · '+e.hours+' '+zoneLabel,e.r[0],e.r[8].bannerNote]
+  const label=e?[when+' · '+e.hours+' '+zoneLabel,e.r[0],note]
    .filter(Boolean).join(' · '):'No upcoming sessions listed'
   const count=options.length>1?(index+1)+' of '+options.length+' · ':''
-  const description=count+title+' · '+label
+  const action=cal.hidden?'Show rink on map':'Show session in calendar'
+  const description=count+title+' · '+label+(e?' · '+action:'')
   if(banner.getAttribute('aria-label')===description)return
   const previous=animate&&!reduced.matches?slide.cloneNode(true):null
   banner.disabled=!e
+  banner.title=e?action:''
   banner.setAttribute('aria-label',description)
   advance.querySelector('span').textContent=(index+1)+'/'+options.length
   slide.querySelector('.skateTitle').textContent=title
@@ -245,7 +246,7 @@
   const name=e?.r[0].replace('Community Centre','CC')
   const venue=e?.r[8].bannerNote?name.split(' · ').at(-1):name
   slide.querySelector('.shortRink').textContent=e?
-   [venue,e.r[8].bannerNote].filter(Boolean).join(' · '):label
+   [venue,note].filter(Boolean).join(' · '):label
   if(previous){
    previous.removeAttribute('id')
    previous.setAttribute('aria-hidden','true')
@@ -256,15 +257,18 @@
    slide.animate({transform:['translateY(100%)','translateY(0)']},timing)
   }
  }
- banner.onclick=()=>{
+ banner.onclick=event=>{
   const nextSkate=options[index]
   if(!nextSkate)return
+  if(cal.hidden){
+   revealRink(nextSkate.r,event.detail===0?banner:null)
+   return
+  }
   selectRegions(new Set(regions))
   rink.value=String(venues.indexOf(nextSkate.r))
   selectedDay=nextSkate.day
   events=matching()
-  if(cal.hidden)location.hash='calendar'
-  showCalendar(true)
+  renderCalendar()
   const card=agenda.querySelector('[data-start="'+nextSkate.start+'"]')
   if(card){
    card.tabIndex=-1
@@ -291,7 +295,7 @@
   $('#mapView').inert=open
   cal.hidden=!open
   if(open)refreshCalendar(true)
-  else map.invalidateSize()
+  else {map.invalidateSize();updateBanner()}
  }
  $('#views').hidden=false
  $('#viewMap').onclick=()=>{if(!cal.hidden)location.hash='map'}
