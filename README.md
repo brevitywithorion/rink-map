@@ -9,9 +9,17 @@ Build a public skating map and indoor skate calendar for your community. The map
   <img src="docs/screenshots/calendar.png" width="49%" alt="Indoor public skating calendar with regional filters, daily session counts and a Richmond Kings listing">
 </p>
 
-Filter by rink type and status, or pick a date and region to find indoor skates. **Near me** sorts rinks by distance. Your coordinates stay in your browser.
+**Map view**
 
-The **Open** filter includes indoor sessions underway or starting later today. Check the listed times, fees and local ice conditions before heading out.
+- **Find a nearby rink.** Use **Near me** to sort by distance, then open a pin in Apple Maps or Google Maps. Your coordinates stay in your browser.
+- **See where you can skate today.** Combine rink types and filter by status. **Open** includes indoor skates underway or starting later today.
+
+**Calendar view**
+
+- **Compare days at a glance.** Daily counts show how many indoor public skates are scheduled. Coloured dots show which regions have sessions.
+- **Plan a visit.** Combine regions or choose a rink, then select a date to see local start and end times, distances and links to venue schedules.
+
+Check times, fees and local ice conditions before heading out.
 
 ## Build locally
 
