@@ -26,15 +26,22 @@
   for(const [field,r] of distanceFields)field.innerHTML=distanceLabel(r)
  })
  const all='All regions'
- let region=all, previousToday=today(), selectedDay=previousToday, events=sessions
+ let selectedRegions=new Set(regions), previousToday=today(), selectedDay=previousToday, events=sessions
  function matching(){
-  return sessions.filter(e=>(region===all||region===e.region)&&
+  return sessions.filter(e=>selectedRegions.has(e.region)&&
      (rink.value===''||e.r===venues[Number(rink.value)]))
  }
- function refreshRinks(){
+ function selectRegions(selection){
+  selectedRegions=selection
+  const showAll=selection.size===regions.length
+  for(const button of $('#calRegions').children){
+   const name=button.textContent
+   button.setAttribute('aria-pressed',showAll?name===all:selection.has(name))
+  }
+  // A region change should show every matching venue, even after a banner click.
   rink.replaceChildren(new Option('All rinks',''))
   venues.forEach((r,i)=>{
-   if(region===all||region===regionOf(r))rink.add(new Option(r[0],String(i)))
+   if(selection.has(regionOf(r)))rink.add(new Option(r[0],String(i)))
   })
  }
  function applyFilter(){
@@ -49,16 +56,13 @@
   const b=document.createElement('button')
   b.textContent=name
   if(name!==all)b.style.setProperty('--region',colour(name))
-  b.setAttribute('aria-pressed',name===all)
   b.onclick=()=>{
-   region=region===name?all:name
-   for(const item of $('#calRegions').children)item.setAttribute('aria-pressed',item.textContent===region)
-   refreshRinks()
+   selectRegions(name===all?new Set(regions):toggleChoice(selectedRegions,regions,name))
    applyFilter()
   }
   $('#calRegions').append(b)
  }
- refreshRinks()
+ selectRegions(selectedRegions)
  rink.onchange=applyFilter
  $('#calTimezone').textContent=(settings.timezone.split('/').pop().replaceAll('_',' '))+' time'
  function renderCalendar(focusDay=false){
@@ -255,9 +259,7 @@
  banner.onclick=()=>{
   const nextSkate=options[index]
   if(!nextSkate)return
-  region=all
-  for(const item of $('#calRegions').children)item.setAttribute('aria-pressed',item.textContent===all)
-  refreshRinks()
+  selectRegions(new Set(regions))
   rink.value=String(venues.indexOf(nextSkate.r))
   selectedDay=nextSkate.day
   events=matching()

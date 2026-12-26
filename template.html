@@ -89,7 +89,7 @@ aside{width:386px;box-shadow:2px 0 10px #14365b16;z-index:2}.filters{padding:22p
 </section>
 <div hidden id="stale" style="padding:7px;text-align:center;background:#fff1c5;font-size:13px">Last updated over 48 hours ago. Check Source updates before skating.</div><div id="panes"><main id="mapView"><aside><div class="filters">
 <div class="typeHeading"><button id="typeTitle" popovertarget="typeGuide" aria-label="Rink types and definitions">Rink types<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.5v.5"/></svg></button><span hidden id="todayKey">Public skate today</span><div style="display:flex;gap:6px"><button id="allTypes" aria-label="Select all rink types">All</button><button id="noTypes" aria-label="Select no rink types">None</button></div></div>
-<div id="typeGuide" popover aria-labelledby="guideHeading"><h2 id="guideHeading">Rink types</h2><dl></dl><p>Choose one type to see it on its own. Choose it again to show all types.</p><button popovertarget="typeGuide" popovertargetaction="hide">Close</button></div>
+<div id="typeGuide" popover aria-labelledby="guideHeading"><h2 id="guideHeading">Rink types</h2><dl></dl><p>Choose a type, then tap more types to combine them. Tap a selected type to remove it. Removing the last one shows all types.</p><button popovertarget="typeGuide" popovertargetaction="hide">Close</button></div>
 <div class="types" role="group" aria-label="Rink types"></div>
 <div class="status" role="group" aria-label="Rink status"></div></div>
 <div class="head"><span id="count" aria-live="polite"></span><button id="reset">Reset filters</button></div><div id="list"></div></aside>
@@ -98,7 +98,7 @@ aside{width:386px;box-shadow:2px 0 10px #14365b16;z-index:2}.filters{padding:22p
 <div class="calendarInner">
   <div class="calTitle"><h1>Indoor public skating</h1><span id="calTimezone"></span></div>
   <div class="calFilters">
-    <div id="calRegions" role="group" aria-label="Filter by region"></div>
+    <div id="calRegions" role="group" aria-label="Filter by one or more regions"></div>
     <select id="calRink" aria-label="Filter by indoor rink"></select>
   </div>
   <div class="calContent">
@@ -191,18 +191,26 @@ const typeDescriptions={
  Featured:settings.featuredDescription||'Public skating at '+types.Featured+'.',
  Community:'Outdoor rinks run by community centres. Public skating times vary.'
 }
-let selectedType='All'
-function updateTypeButtons(){
- for(const b of typeGroup.children)b.setAttribute('aria-pressed',selectedType==='All'||selectedType===b.dataset.kind)
- $('#noTypes').disabled=selectedType==='None'
- $('#allTypes').disabled=selectedType==='All'
+// Both views start unfiltered. The first choice narrows results, then choices toggle.
+function toggleChoice(selected,options,value){
+ if(selected.size===options.length)return new Set([value])
+ const next=new Set(selected)
+ if(next.has(value))next.delete(value)
+ else next.add(value)
+ return next.size?next:new Set(options)
 }
-function selectType(type){
- selectedType=type
+let selectedTypes=new Set(categories)
+function updateTypeButtons(){
+ for(const b of typeGroup.children)b.setAttribute('aria-pressed',selectedTypes.has(b.dataset.kind))
+ $('#noTypes').disabled=selectedTypes.size===0
+ $('#allTypes').disabled=selectedTypes.size===categories.length
+}
+function selectTypes(selection){
+ selectedTypes=selection
  render()
 }
-$('#allTypes').onclick=()=>selectType('All')
-$('#noTypes').onclick=()=>selectType('None')
+$('#allTypes').onclick=()=>selectTypes(new Set(categories))
+$('#noTypes').onclick=()=>selectTypes(new Set())
 let activeTip
 function hideTypeTip(){
  if(activeTip)activeTip.hidden=true
@@ -244,7 +252,7 @@ for(const t of categories){
  b.onblur=hideTypeTip
  b.onclick=()=>{
   hideTypeTip()
-  selectType(selectedType===t?'All':t)
+  selectTypes(toggleChoice(selectedTypes,categories,t))
  }
  typeGroup.append(b)
 }
@@ -528,7 +536,7 @@ const statusButtons=['All','Open','Closed','Verify'].map(value=>{
 function render(keepView=false){
  const previous=list.scrollTop
  map.closePopup()
- const subset=data.filter(r=>selectedType==='All'||selectedType===kind(r))
+ const subset=data.filter(r=>selectedTypes.has(kind(r)))
  results=subset.filter(r=>status==='All'||mapStatus(r)===status).sort(compare)
  $('#count').textContent=results.length+' of '+data.length+' rinks'+(results.some(r=>!mapped(r))?' · '+results.filter(r=>!mapped(r)).length+' unpinned':'')
  for(const {value,button} of statusButtons){
@@ -538,11 +546,11 @@ function render(keepView=false){
  }
  updateTypeButtons()
  $('#todayKey').hidden=!results.some(r=>skatesToday.has(r))
- list.innerHTML=results.length?'':selectedType==='None'?'<div class="empty">Choose a rink type or select All.</div>':'<div class="empty">No matching rinks. Try resetting the filters.</div>'
+ list.innerHTML=results.length?'':selectedTypes.size===0?'<div class="empty">Choose a rink type or select All.</div>':'<div class="empty">No matching rinks. Try resetting the filters.</div>'
  results.forEach(r=>{let el=document.createElement('div');el.className='item';el.innerHTML=rinkIcon(r,'symbol')+'<div class="desc"><button>'+esc(r[0])+'</button><div class="addr"><span class="distance">'+distanceLabel(r)+'</span> '+esc(r[1])+(!mapped(r)?' · No pin':'')+'</div>'+session(r)+'</div>'+tag(r);el.onclick=event=>select(r,true,event.detail===0);list.append(el)})
  list.scrollTop=keepView?previous:0;if(!keepView)nearby();draw()
 }
-$('#reset').onclick=()=>{status='All';selectType('All')}
+$('#reset').onclick=()=>{status='All';selectTypes(new Set(categories))}
 const controls=document.querySelectorAll('.controls button')
 controls[0].onclick=()=>{map.closePopup();fit()};controls[1].onclick=()=>map.zoomIn();controls[2].onclick=()=>map.zoomOut()
 map.on('resize',fit);render()

@@ -8,7 +8,7 @@ Select the Apple Maps or Google Maps icon in a rink’s details or calendar list
 
 On HTTPS or localhost, the site requests location on load. Your browser asks for permission unless it already knows your choice. Allow access to see a blue dot with an accuracy circle. The map frames the nearest five matching rinks. Recenter returns to nearby results after panning. Stop clears the location and restores alphabetical order. When browser storage is available, Stop also clears location in other tabs of the same map and stays off until you enable it again. Distances update in the browser. The app does not store your position or send it to a server. Apple Maps and Google Maps links contain only the rink destination.
 
-All rink types start selected. Hover over a type or focus it with the keyboard to read its definition. Tap **Rink types** to see the full guide. Select a type to show it alone, then select it again to restore all types. **All** shows every type and **None** clears the selection. Status counts below the types reflect your selection. Changing the rink type preserves the active status filter. **Reset filters** clears both filters. Use Enter or Space on a rink or pin to open its details, Tab to reach the links, and Escape to return.
+All rink types start selected. Hover over a type or focus it with the keyboard to read its definition. Tap **Rink types** to see the full guide. Choose one type to narrow the list, then select additional types to combine them. Select a highlighted type to remove it. Removing the last one restores all types. **All** shows every type and **None** clears the selection. Status counts below the types reflect your selection. Changing the rink type preserves the active status filter. **Reset filters** clears both filters. Use Enter or Space on a rink or pin to open its details, Tab to reach the links, and Escape to return.
 
 The **Open** filter includes indoor rinks from local midnight until the last public skate of the day ends, including gaps between sessions. These rinks have green pins. **Later today** means a session is still to come. **Open** on a rink means a session is underway. A purple border marks indoor rinks with a public skate on the current local date, including sessions that have ended. The border pulses on the map unless reduced motion is enabled. Select a pin to see today's times.
 
@@ -18,7 +18,7 @@ The banner cycles through all free indoor skates for the local day every six sec
 
 ## Calendar view
 
-Select **Calendar** for indoor public skate sessions. Pick a day for the local times, venue links, registration notes and directions. Each day counts sessions, so two skates at the same arena count twice. Filter by region or rink and use **Today** to return to the current date. The calendar and map have separate filters.
+Select **Calendar** for indoor public skate sessions. Pick a day for the local times, venue links, registration notes and directions. Each day counts sessions, so two skates at the same arena count twice. Choose one or more regions to combine their sessions and rink lists. Select a region again to remove it. Removing the last one or choosing **All regions** restores every region. Choose a rink to narrow the schedule further and use **Today** to return to the current date. The calendar and map have separate filters.
 
 Choose **Use my location** in the daily agenda to show straight-line distances to each rink. Calendar and Map share one browser location session. Stopping it in either view clears distances in both. Sessions stay in time order.
 
