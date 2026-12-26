@@ -116,15 +116,16 @@
    distanceFields.set(card.querySelector('.distance'),r)
    card.dataset.start=start
    card.dataset.end=end
-   for(const [title,url] of [['Venue schedule',r[8].source],['Google Maps',r[7]]]){
-    if(!url?.startsWith('https://'))continue
+   const actions=card.querySelector('.calLinks')
+   if(r[8].source?.startsWith('https://')){
     const link=document.createElement('a')
-    link.href=url
+    link.href=r[8].source
     link.target='_blank'
     link.rel='noopener'
-    link.textContent=title+' →'
-    card.querySelector('.calLinks').append(link)
+    link.textContent='Venue schedule →'
+    actions.append(link)
    }
+   actions.append(mapLinks(r))
    agenda.append(card)
   }
   if(!agenda.children.length){

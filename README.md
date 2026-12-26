@@ -2,9 +2,11 @@
 
 Build an interactive skating map from a local JSON file, a public JSON feed or a custom importer. Each build produces a standalone HTML file and a JSON snapshot. There is no server to maintain.
 
-Outdoor rink icons are green for open, red for closed and amber for unconfirmed conditions. Pond listings use a diamond. Use **Near me** on the map to sort by straight-line distance, filter by status and rink type, or follow a Google Maps link. A rink without coordinates stays in the list with a search link.
+Outdoor rink icons are green for open, red for closed and amber for unconfirmed conditions. Pond listings use a diamond. Use **Near me** to sort by straight-line distance. Filter the results by status and rink type.
 
-On HTTPS or localhost, the site requests location on load. Your browser asks for permission unless it already knows your choice. Allow access to see a blue dot with an accuracy circle. The map frames the nearest five matching rinks. Recenter returns to nearby results after panning. Stop clears the location and restores alphabetical order. When browser storage is available, Stop also clears location in other tabs of the same map and stays off until you enable it again. Distances update in the browser. The app does not store your position or send it to a server. Google Maps links contain the rink destination only.
+Select the Apple Maps or Google Maps icon in a rink’s details or calendar listing to open its location. Both links use the rink’s original coordinates, even when overlapping pins are spaced apart on the map. Rinks without coordinates stay in the list with search links for both services.
+
+On HTTPS or localhost, the site requests location on load. Your browser asks for permission unless it already knows your choice. Allow access to see a blue dot with an accuracy circle. The map frames the nearest five matching rinks. Recenter returns to nearby results after panning. Stop clears the location and restores alphabetical order. When browser storage is available, Stop also clears location in other tabs of the same map and stays off until you enable it again. Distances update in the browser. The app does not store your position or send it to a server. Apple Maps and Google Maps links contain only the rink destination.
 
 All rink types start selected. Status counts reflect the selected types. Click or tap individual types to include or exclude them. Use **All** or **None** to change every type without changing the status filter. Turning off the last type leaves the list empty. **Reset filters** clears both filters. Use Enter or Space on a rink or pin to open its details, Tab to reach the links, and Escape to return.
 

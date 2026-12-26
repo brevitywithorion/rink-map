@@ -1,12 +1,12 @@
 # Winnipeg
 
-A daily, unofficial map of [City of Winnipeg winter skating listings](https://legacy.winnipeg.ca/publicworks/parksOpenSpace/ThingsToDo/PleasureRinks.stm). Each deployment includes a standalone index.html with the data embedded and a machine-readable rinks.json. Standard and Satellite work offline. Google Maps links require internet access.
+A daily, unofficial map of [City of Winnipeg winter skating listings](https://legacy.winnipeg.ca/publicworks/parksOpenSpace/ThingsToDo/PleasureRinks.stm). Each deployment includes a standalone index.html with the data embedded and a machine-readable rinks.json. Standard and Satellite work offline. Apple Maps and Google Maps links open external services and may need internet access.
 
 ## How it updates
 
 The updater rebuilds the list from the current City page. Additions and removals need no approval. The timestamp records when the source was downloaded in Winnipeg time, not when staff inspected the ice. The City’s blanket pleasure rink closure and named skating pond maintenance notices override badges. Status conflicts at St. Vital Duck Pond and unknown badge text receive Verify. The parser expects recognizable pond paragraphs and pleasure rink tables. Changes to the source format may require maintenance.
 
-The locations.json file supplies coordinates for known name and address combinations. It does not control membership. New or changed listings use the City's Addresses dataset. An exact civic address with a unique point gets an approximate pin. A lookup failure, ambiguous match or nonstandard address leaves the listing searchable with a Google Maps text search link. The next run retries it. Municipal address points can be some distance from the ice. Optional precise coordinates can be added to locations.json as [name, address, latitude, longitude, note]. The static offline basemap stays fixed across refreshes.
+The locations.json file supplies coordinates for known name and address combinations. It does not control membership. New or changed listings use the City's Addresses dataset. An exact civic address with a unique point gets an approximate pin. A lookup failure, ambiguous match or nonstandard address leaves the listing searchable in Apple Maps and Google Maps by name and address. The next run retries it. Municipal address points can be some distance from the ice. Optional precise coordinates can be added to locations.json as [name, address, latitude, longitude, note]. The static offline basemap stays fixed across refreshes.
 
 ## Sources and credits
 
